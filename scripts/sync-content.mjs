@@ -30,6 +30,10 @@ const galleryControls = {
   ja: { viewer: '写真ビューアー', close: '写真を閉じる', previous: '前の写真', next: '次の写真', fullSize: '大きく表示' },
 }
 
+// Smaller copies of photos that are far larger than the cards that show them.
+const PROJECT_IMAGES = { 1: 'project-1-1080.webp', 5: 'project-5.jpg', 9: 'park-city-1080.webp' }
+const SERVICE_IMAGES = ['service-1-840.webp', 'service-2-840.webp', 'service-3-840.webp', 'service-4.webp']
+
 const work = getOurWorkContent('vi')
 const output = {
   locales: {},
@@ -49,10 +53,10 @@ for (const code of ['vi', 'en', 'de', 'fr', 'ko', 'ja']) {
   output.locales[code] = {
     institute: locale.home.hero.title,
     tagline: locale.home.hero.subtitle,
-    services: localizedWork.scopes.map((s, i) => ({ ...s, img: `/media/service-${i + 1}.webp` })),
+    services: localizedWork.scopes.map((s, i) => ({ ...s, img: `/media/${SERVICE_IMAGES[i]}` })),
     projects: ['1', '5', '9'].map((id) => {
       const p = PAST_PROJECTS.find((item) => item.id === id)
-      return { id, year: p.year, image: id === '9' ? '/media/park-city.jpg' : `/media/project-${id}.jpg`, ...locale.projects.items[p.key] }
+      return { id, year: p.year, image: `/media/${PROJECT_IMAGES[id]}`, ...locale.projects.items[p.key] }
     }),
     people: selectedPeople.map((p) => {
       const person = { id: p.id, group: p.group, photo: `/media/${landingPhoto(p)}`, ...p.i18n[code] }

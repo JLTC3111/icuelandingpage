@@ -13,7 +13,8 @@ const run = (command, args) => new Promise((resolve, reject) => {
   process.on('exit', code => code === 0 ? resolve() : reject(new Error(`${command} exited ${code}: ${stderr}`)))
 })
 
-// Keep supplied recordings intact. Only these smaller files are used in cards.
+// Keep supplied recordings intact. Only these smaller files are used in cards,
+// where they play about 500px tall under a dark overlay.
 for (const locale of ['vi', 'en']) {
   const directory = path.join(root, 'public/videos', locale)
   for (const filename of await readdir(directory)) {
@@ -26,8 +27,8 @@ for (const locale of ['vi', 'en']) {
     const temporary = output.replace(/\.mp4$/, '.tmp.mp4')
     try {
       await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', original,
-        '-map', '0:v:0', '-an', '-vf', "scale=w='min(1280,iw)':h=-2", '-r', '24',
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p',
+        '-map', '0:v:0', '-an', '-vf', "scale=w='min(960,iw)':h=-2", '-r', '24',
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p',
         '-movflags', '+faststart', temporary])
       await rename(temporary, output)
       const optimized = await stat(output)

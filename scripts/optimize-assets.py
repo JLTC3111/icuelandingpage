@@ -85,17 +85,21 @@ def optimize_images(root, data):
                 original = source_path(root, original_url)
                 # Existing 960px WebPs are already suitable previews.
                 preview_url = original_url if original.suffix.lower() == ".webp" else f"/media/{original.stem}-preview.webp"
+                full_url = original_url if preview_url == original_url else f"/media/{original.stem}-full.webp"
                 if original_url not in galleries:
                     if preview_url != original_url:
                         with Image.open(original) as source:
                             image = ImageOps.exif_transpose(source).convert("RGB")
+                            webp(image, source_path(root, full_url), quality=80)
                             image.thumbnail((960, 960), Image.Resampling.LANCZOS)
-                            webp(image, source_path(root, preview_url), quality=86)
+                            webp(image, source_path(root, preview_url), quality=76)
                     galleries[original_url] = {
                         "original": original.stat().st_size,
                         "preview": source_path(root, preview_url).stat().st_size,
                     }
                 item.update(image=preview_url, fullImage=original_url)
+                if full_url != original_url:
+                    item["fullImageWebp"] = full_url
     return {"portraits": portraits, "galleries": galleries}
 
 

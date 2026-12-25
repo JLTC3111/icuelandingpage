@@ -18,7 +18,7 @@
             "Hồ sơ đối chiếu tiêu chuẩn hiện hành"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -34,7 +34,7 @@
             "Tính toán kiểm tra kết cấu"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -50,7 +50,7 @@
             "Báo cáo giám sát theo giai đoạn"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -73,7 +73,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "Điều chỉnh quy hoạch chung thành phố Lào Cai",
           "location": "Thành phố Lào Cai",
           "scale": "Quy mô: 28.162,64 ha, đến năm 2045",
@@ -93,7 +93,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "Quy hoạch chi tiết khu đô thị sinh thái Park City Xuân An",
           "location": "Thị trấn Xuân An, huyện Nghi Xuân, tỉnh Hà Tĩnh",
           "scale": "Quy mô: 27,7 ha, tỷ lệ 1/500",
@@ -316,7 +316,8 @@
               "height": 960,
               "label": "Niềm vui cùng nhau",
               "alt": "Trẻ em cùng vui chơi bên cây và mô hình bằng lốp xe.",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -324,7 +325,8 @@
               "height": 960,
               "label": "Không gian vui chơi và khám phá",
               "alt": "Trẻ em leo trèo trên mô hình vui chơi bằng lốp xe cạnh một cây lớn.",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -332,7 +334,8 @@
               "height": 960,
               "label": "Tuổi thơ trong cộng đồng",
               "alt": "Trẻ em cười đùa tại một bãi cỏ trong khu dân cư.",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -342,7 +345,8 @@
               "height": 956,
               "label": "Kỷ niệm 10 năm thành lập ICUE",
               "alt": "Đại biểu nhận cờ tại lễ kỷ niệm 10 năm thành lập ICUE.",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -350,7 +354,8 @@
               "height": 960,
               "label": "Kinh tế đô thị và phát triển bền vững",
               "alt": "Ảnh tập thể tại hội thảo kinh tế đô thị, quy hoạch, xây dựng và phát triển bền vững ở Hà Nội.",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -358,7 +363,8 @@
               "height": 720,
               "label": "Kết nối với đối tác quốc tế",
               "alt": "Các đại biểu quốc tế chụp ảnh tập thể trên bậc thềm bên ngoài một tòa nhà.",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -368,7 +374,8 @@
               "height": 960,
               "label": "Trao đổi ý tưởng tại ICUE",
               "alt": "Ba người tham gia buổi gặp gỡ tại văn phòng ICUE.",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -376,7 +383,8 @@
               "height": 719,
               "label": "Học hỏi từ thực tiễn sản xuất",
               "alt": "Ba người đội mũ bảo hộ trong chuyến thăm một nhà máy.",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",
@@ -455,7 +463,7 @@
             "Compliance review against current standards"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -471,7 +479,7 @@
             "Structural verification calculations"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -487,7 +495,7 @@
             "Stage-by-stage monitoring reports"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -510,7 +518,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "Adjustment of the Lào Cai city master plan",
           "location": "Lào Cai City",
           "scale": "Scale: 28,162.64 ha, through 2045",
@@ -530,7 +538,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "Detailed plan for Park City Xuân An eco-urban area",
           "location": "Xuân An town, Nghi Xuân District, Hà Tĩnh Province",
           "scale": "Scale: 27.7 ha, 1/500",
@@ -753,7 +761,8 @@
               "height": 960,
               "label": "The joy of playing together",
               "alt": "Children playing together around a tree and a structure made from tyres.",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -761,7 +770,8 @@
               "height": 960,
               "label": "Room to play and explore",
               "alt": "Children climbing a tyre play structure beside a large tree.",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -769,7 +779,8 @@
               "height": 960,
               "label": "Childhood in the community",
               "alt": "Children smiling and playing in a grassy neighbourhood space.",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -779,7 +790,8 @@
               "height": 956,
               "label": "Celebrating ten years of ICUE",
               "alt": "Delegates receiving a commemorative flag at ICUE’s tenth anniversary celebration.",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -787,7 +799,8 @@
               "height": 960,
               "label": "Urban economy and sustainable development",
               "alt": "Group photograph at an urban economy, planning, construction and sustainable development event in Hanoi.",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -795,7 +808,8 @@
               "height": 720,
               "label": "Connecting with international partners",
               "alt": "International delegates posing together on the steps outside a building.",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -805,7 +819,8 @@
               "height": 960,
               "label": "Exchanging ideas at ICUE",
               "alt": "Three participants meeting at the ICUE office.",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -813,7 +828,8 @@
               "height": 719,
               "label": "Learning from industry",
               "alt": "Three people wearing safety helmets during a factory visit.",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",
@@ -892,7 +908,7 @@
             "Abgleich mit geltenden Normen"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -908,7 +924,7 @@
             "Statische Nachweise und Prüfrechnung"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -924,7 +940,7 @@
             "Stufenweise Überwachungsberichte"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -947,7 +963,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "Anpassung des Flächennutzungsplans der Stadt Lào Cai",
           "location": "Stadt Lào Cai",
           "scale": "Umfang: 28.162,64 ha, bis 2045",
@@ -967,7 +983,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "Bebauungsplan für das Ökoquartier Park City Xuân An",
           "location": "Markt Xuân An, Kreis Nghi Xuân, Provinz Hà Tĩnh",
           "scale": "Umfang: 27,7 ha, Maßstab 1/500",
@@ -1190,7 +1206,8 @@
               "height": 960,
               "label": "Die Freude am gemeinsamen Spielen",
               "alt": "Kinder spielen gemeinsam an einem Baum und einem Spielgerät aus Reifen.",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -1198,7 +1215,8 @@
               "height": 960,
               "label": "Raum zum Spielen und Entdecken",
               "alt": "Kinder klettern auf einem Spielgerät aus Reifen neben einem großen Baum.",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -1206,7 +1224,8 @@
               "height": 960,
               "label": "Kindheit in der Gemeinschaft",
               "alt": "Kinder lachen und spielen auf einer Grünfläche im Wohnviertel.",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -1216,7 +1235,8 @@
               "height": 956,
               "label": "Zehn Jahre ICUE feiern",
               "alt": "Delegierte erhalten eine Erinnerungsfahne beim zehnjährigen Jubiläum von ICUE.",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -1224,7 +1244,8 @@
               "height": 960,
               "label": "Stadtwirtschaft und nachhaltige Entwicklung",
               "alt": "Gruppenfoto bei einer Veranstaltung zu Stadtwirtschaft, Planung, Bauwesen und nachhaltiger Entwicklung in Hanoi.",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -1232,7 +1253,8 @@
               "height": 720,
               "label": "Austausch mit internationalen Partnern",
               "alt": "Internationale Delegierte stehen gemeinsam auf den Stufen vor einem Gebäude.",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -1242,7 +1264,8 @@
               "height": 960,
               "label": "Ideenaustausch bei ICUE",
               "alt": "Drei Teilnehmende bei einem Treffen im Büro von ICUE.",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -1250,7 +1273,8 @@
               "height": 719,
               "label": "Aus der industriellen Praxis lernen",
               "alt": "Drei Personen mit Schutzhelmen bei einem Fabrikbesuch.",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",
@@ -1329,7 +1353,7 @@
             "Contrôle de conformité aux normes en vigueur"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -1345,7 +1369,7 @@
             "Notes de calcul et vérifications structurelles"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -1361,7 +1385,7 @@
             "Rapports de suivi par phase"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -1384,7 +1408,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "Ajustement du plan directeur de la ville de Lào Cai",
           "location": "Ville de Lào Cai",
           "scale": "Échelle : 28 162,64 ha, jusqu'en 2045",
@@ -1404,7 +1428,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "Plan détaillé de l'écoquartier Park City Xuân An",
           "location": "Bourg de Xuân An, district de Nghi Xuân, province de Hà Tĩnh",
           "scale": "Échelle : 27,7 ha, 1/500",
@@ -1627,7 +1651,8 @@
               "height": 960,
               "label": "Le plaisir de jouer ensemble",
               "alt": "Des enfants jouent ensemble autour d’un arbre et d’une structure en pneus.",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -1635,7 +1660,8 @@
               "height": 960,
               "label": "Un espace pour jouer et explorer",
               "alt": "Des enfants grimpent sur une structure de jeu en pneus près d’un grand arbre.",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -1643,7 +1669,8 @@
               "height": 960,
               "label": "L’enfance au cœur du quartier",
               "alt": "Des enfants sourient et jouent dans un espace herbeux du quartier.",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -1653,7 +1680,8 @@
               "height": 956,
               "label": "Célébrer les dix ans d’ICUE",
               "alt": "Des délégués reçoivent un drapeau commémoratif lors du dixième anniversaire d’ICUE.",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -1661,7 +1689,8 @@
               "height": 960,
               "label": "Économie urbaine et développement durable",
               "alt": "Photo de groupe lors d’un événement sur l’économie urbaine, l’aménagement, la construction et le développement durable à Hanoï.",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -1669,7 +1698,8 @@
               "height": 720,
               "label": "Échanger avec nos partenaires internationaux",
               "alt": "Des délégués internationaux posent ensemble sur les marches devant un bâtiment.",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -1679,7 +1709,8 @@
               "height": 960,
               "label": "Partager des idées chez ICUE",
               "alt": "Trois personnes réunies au bureau d’ICUE.",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -1687,7 +1718,8 @@
               "height": 719,
               "label": "Apprendre des pratiques industrielles",
               "alt": "Trois personnes portant des casques de sécurité lors d’une visite d’usine.",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",
@@ -1766,7 +1798,7 @@
             "현행 기준 적합성 검토"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -1782,7 +1814,7 @@
             "구조 검토 계산서"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -1798,7 +1830,7 @@
             "단계별 감리 보고"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -1821,7 +1853,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "라오까이시 도시기본계획 조정",
           "location": "라오까이시",
           "scale": "규모: 28,162.64ha, 2045년까지",
@@ -1841,7 +1873,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "팍시티 쑤언안 생태도시 상세계획",
           "location": "하띤성 응히쑤언 현 쑤언안 읍",
           "scale": "규모: 27.7ha, 축척 1/500",
@@ -2064,7 +2096,8 @@
               "height": 960,
               "label": "함께 노는 즐거움",
               "alt": "나무와 타이어 놀이 구조물 주변에서 함께 노는 아이들.",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -2072,7 +2105,8 @@
               "height": 960,
               "label": "놀고 탐험할 수 있는 공간",
               "alt": "큰 나무 옆 타이어 놀이 구조물에 오르는 아이들.",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -2080,7 +2114,8 @@
               "height": 960,
               "label": "지역사회 속 어린 시절",
               "alt": "동네의 풀밭에서 웃으며 노는 아이들.",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -2090,7 +2125,8 @@
               "height": 956,
               "label": "ICUE 창립 10주년 기념",
               "alt": "ICUE 창립 10주년 행사에서 기념 깃발을 받는 참석자들.",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -2098,7 +2134,8 @@
               "height": 960,
               "label": "도시 경제와 지속가능한 발전",
               "alt": "하노이의 도시 경제, 계획, 건설 및 지속가능한 발전 행사에서 촬영한 단체 사진.",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -2106,7 +2143,8 @@
               "height": 720,
               "label": "국제 파트너와의 교류",
               "alt": "건물 앞 계단에서 함께 기념 촬영을 하는 국제 대표단.",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -2116,7 +2154,8 @@
               "height": 960,
               "label": "ICUE에서 나누는 아이디어",
               "alt": "ICUE 사무실에서 만난 세 명의 참석자.",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -2124,7 +2163,8 @@
               "height": 719,
               "label": "산업 현장에서 배우다",
               "alt": "공장 방문 중 안전모를 쓴 세 사람.",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",
@@ -2203,7 +2243,7 @@
             "現行基準との適合性照査"
           ],
           "std": "TCVN 9381:2012 · ISO 9001:2015",
-          "img": "/media/service-1.webp"
+          "img": "/media/service-1-840.webp"
         },
         {
           "num": "02",
@@ -2219,7 +2259,7 @@
             "構造照査計算書"
           ],
           "std": "TCVN 9398:2012 · ISO 19650",
-          "img": "/media/service-2.webp"
+          "img": "/media/service-2-840.webp"
         },
         {
           "num": "03",
@@ -2235,7 +2275,7 @@
             "段階ごとの監理報告"
           ],
           "std": "TCVN 4419:1987 · ISO 21500",
-          "img": "/media/service-3.webp"
+          "img": "/media/service-3-840.webp"
         },
         {
           "num": "04",
@@ -2258,7 +2298,7 @@
         {
           "id": "1",
           "year": "2024",
-          "image": "/media/project-1.jpg",
+          "image": "/media/project-1-1080.webp",
           "title": "ラオカイ市総合計画の見直し",
           "location": "ラオカイ市",
           "scale": "規模：28,162.64ha、2045年まで",
@@ -2278,7 +2318,7 @@
         {
           "id": "9",
           "year": "2024",
-          "image": "/media/park-city.jpg",
+          "image": "/media/park-city-1080.webp",
           "title": "パークシティスアンアン生態都市詳細計画",
           "location": "ハティン省ギスアン県スアンアン町",
           "scale": "規模：27.7ha、縮尺1/500",
@@ -2501,7 +2541,8 @@
               "height": 960,
               "label": "一緒に遊ぶ喜び",
               "alt": "木とタイヤでできた遊具の周りで一緒に遊ぶ子どもたち。",
-              "fullImage": "/media/people-play-together.jpg"
+              "fullImage": "/media/people-play-together.jpg",
+              "fullImageWebp": "/media/people-play-together-full.webp"
             },
             {
               "image": "/media/people-room-to-play-preview.webp",
@@ -2509,7 +2550,8 @@
               "height": 960,
               "label": "遊び、探求するための空間",
               "alt": "大きな木のそばにあるタイヤの遊具に登る子どもたち。",
-              "fullImage": "/media/people-room-to-play.jpg"
+              "fullImage": "/media/people-room-to-play.jpg",
+              "fullImageWebp": "/media/people-room-to-play-full.webp"
             },
             {
               "image": "/media/people-community-childhood-preview.webp",
@@ -2517,7 +2559,8 @@
               "height": 960,
               "label": "地域で育む子ども時代",
               "alt": "地域の草地で笑顔を見せながら遊ぶ子どもたち。",
-              "fullImage": "/media/people-community-childhood.jpg"
+              "fullImage": "/media/people-community-childhood.jpg",
+              "fullImageWebp": "/media/people-community-childhood-full.webp"
             }
           ],
           [
@@ -2527,7 +2570,8 @@
               "height": 956,
               "label": "ICUE設立10周年を祝う",
               "alt": "ICUE設立10周年の式典で記念旗を受け取る出席者たち。",
-              "fullImage": "/media/connected-anniversary.jpg"
+              "fullImage": "/media/connected-anniversary.jpg",
+              "fullImageWebp": "/media/connected-anniversary-full.webp"
             },
             {
               "image": "/media/connected-urban-economy-preview.webp",
@@ -2535,7 +2579,8 @@
               "height": 960,
               "label": "都市経済と持続可能な発展",
               "alt": "ハノイで開催された都市経済、計画、建設、持続可能な発展に関する催しでの集合写真。",
-              "fullImage": "/media/connected-urban-economy.jpg"
+              "fullImage": "/media/connected-urban-economy.jpg",
+              "fullImageWebp": "/media/connected-urban-economy-full.webp"
             },
             {
               "image": "/media/connected-international-partners-preview.webp",
@@ -2543,7 +2588,8 @@
               "height": 720,
               "label": "国際的なパートナーとの交流",
               "alt": "建物の前の階段で記念撮影をする各国の代表者たち。",
-              "fullImage": "/media/connected-international-partners.jpg"
+              "fullImage": "/media/connected-international-partners.jpg",
+              "fullImageWebp": "/media/connected-international-partners-full.webp"
             }
           ],
           [
@@ -2553,7 +2599,8 @@
               "height": 960,
               "label": "ICUEでアイデアを交わす",
               "alt": "ICUEのオフィスで交流する3人の出席者。",
-              "fullImage": "/media/outlook-office-exchange.jpg"
+              "fullImage": "/media/outlook-office-exchange.jpg",
+              "fullImageWebp": "/media/outlook-office-exchange-full.webp"
             },
             {
               "image": "/media/outlook-industry-visit-preview.webp",
@@ -2561,7 +2608,8 @@
               "height": 719,
               "label": "産業の現場から学ぶ",
               "alt": "工場訪問中に安全ヘルメットを着用した3人。",
-              "fullImage": "/media/outlook-industry-visit.jpg"
+              "fullImage": "/media/outlook-industry-visit.jpg",
+              "fullImageWebp": "/media/outlook-industry-visit-full.webp"
             },
             {
               "image": "/media/dubai_2025_1.webp",

@@ -22,7 +22,7 @@ import './components/Stepper.css'
 
 const loadValueGallery = () => import('./components/ValueGallery.jsx')
 const valueIcons = [FlaskConical, Users, Network, Leaf]
-const platformMedia = ['/media/park-city.jpg', '/media/office.webp', '/media/service-2.webp']
+const platformMedia = ['/media/park-city-1080.webp', '/media/office.webp', '/media/service-2-840.webp']
 const format = (text, key, value) => text.replace(`{${key}}`, value)
 const personRole = (person, copy) => person.id === 'nguyen-hong-hanh' ? copy.people.directorRole : [person.honorific, person.title].filter(Boolean).join(' · ')
 
@@ -144,7 +144,7 @@ function LandingPage() {
     const id = window.location.hash.slice(1)
     if (id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }, [])
-  const mark = '/media/original-logo.png'
+  const mark = '/media/original-logo-128.png'
 
   return <>
     <a className="skip-link" href="#main-content">{copy.ui.skip}</a>
