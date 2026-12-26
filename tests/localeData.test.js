@@ -26,3 +26,13 @@ test('independently loaded locale packs retain the canonical content and optimiz
     assert.match(remembrance, /^https:/)
   }
 })
+
+test('no translation contains text from another language', async () => {
+  const foreign = { ko: /[\u3040-\u30ff]/, ja: /[\uac00-\ud7a3]/ }
+  const texts = (value) => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : []
+  for (const locale of ['vi', 'en', 'de', 'fr', 'ko', 'ja']) {
+    const pattern = foreign[locale] || /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/
+    const pack = [await loadLocaleData(locale), await loadFounderData(locale)]
+    assert.deepEqual(texts(pack).filter((text) => pattern.test(text)), [], locale)
+  }
+})

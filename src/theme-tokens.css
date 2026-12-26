@@ -32,6 +32,7 @@
   --backdrop:#0c120ed9;
   --menu-backdrop:#11170f95;
   --menu-layer:#8ca398;
+  --menu-label:#2563eb;
   --rail-bg:#242a24;
   --rail-ink:#f2f4e9;
   --rail-muted:#c2cdb7;
@@ -97,6 +98,7 @@
   --header-divider:#45503a;
   --shadow:#00000033;
   --menu-layer:#30472e;
+  --menu-label:#60a5fa;
   --rail-bg:#0f170f;
   --rail-ink:#eff5e8;
   --rail-muted:#b3c5a4;

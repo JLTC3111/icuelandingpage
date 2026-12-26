@@ -19,7 +19,7 @@ const contactValue = (name) => contactSource.match(new RegExp(`(?:export )?const
 
 const selectedPeople = people.filter((p) => p.group === 'core').slice(0, 4)
 selectedPeople.unshift(...people.filter((p) => p.group === 'experts').slice(0, 5))
-const landingPhoto = (person) => person.id === 'do-bao-long' ? 'longdoorgstructure_prev.png' : path.basename(person.photo)
+const landingPhoto = (person) => person.id === 'do-bao-long' ? 'longdoorgstructure.png' : path.basename(person.photo)
 
 const galleryControls = {
   vi: { viewer: 'Trình xem ảnh', close: 'Đóng ảnh', previous: 'Ảnh trước', next: 'Ảnh tiếp theo', fullSize: 'Xem kích thước đầy đủ' },
@@ -96,7 +96,7 @@ const files = [
   ['logoIcons/favicon.png', 'favicon.png'],
   ...VALUE_GALLERY_PHOTOS.flat().map(({ file, name = path.basename(file) }) => [`public/aboutUs/${file}`, name]),
   ...work.scopes.map((s, i) => [s.img.slice(1), `service-${i + 1}.webp`]),
-  ...selectedPeople.map((p) => [p.id === 'do-bao-long' ? 'public/profilePhotos/longdoorgstructure_prev.png' : `public/${p.photo}`, landingPhoto(p)]),
+  ...selectedPeople.map((p) => [p.id === 'do-bao-long' ? 'public/profilePhotos/longdoorgstructure.png' : `public/${p.photo}`, landingPhoto(p)]),
 ]
 await mkdir(path.join(root, 'public/media'), { recursive: true })
 for (const [from, to] of files) await cp(path.join(source, from), path.join(root, 'public/media', to))

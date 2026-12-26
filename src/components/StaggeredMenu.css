@@ -12,7 +12,7 @@
 .sm-panel-header .wordmark{font-size:30px;gap:3px}
 .sm-panel-header .wordmark>.accent{margin-left:3px}
 .sm-intro{margin:30px 0 20px}
-.sm-panel-title{font-size:9px;font-weight:500;line-height:1.5;letter-spacing:.12em;color:#2563eb}
+.sm-panel-title{font-size:9px;font-weight:500;line-height:1.5;letter-spacing:.12em;color:var(--menu-label)}
 .sm-intro>p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:9px}
 .sm-panel-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;counter-reset:smItem;border-top:1px solid var(--line)}
 .sm-panel-itemWrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}

@@ -153,6 +153,29 @@ const checks = {
     await context.close()
   },
 
+  async 'the menu text is readable in both themes'() {
+    for (const theme of ['light', 'dark']) {
+      const { context, page } = await open(desktop, { query: `?lang=vi&theme=${theme}` })
+      await page.locator('.menu-button').click()
+      await page.locator('.staggered-menu-dialog[open]').waitFor()
+      const weak = await page.locator('.staggered-menu-panel').evaluate(panel => {
+        const luminance = color => color.match(/[\d.]+/g).slice(0, 3).map(part => part / 255)
+          .map(part => part <= .04045 ? part / 12.92 : ((part + .055) / 1.055) ** 2.4)
+          .reduce((sum, part, index) => sum + part * [.2126, .7152, .0722][index], 0)
+        const background = luminance(getComputedStyle(panel).backgroundColor)
+        return [...panel.querySelectorAll('*')]
+          .filter(element => element.getClientRects().length && [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+          .map(element => {
+            const text = luminance(getComputedStyle(element).color)
+            return { name: element.className || element.tagName, contrast: (Math.max(text, background) + .05) / (Math.min(text, background) + .05) }
+          })
+          .filter(({ contrast }) => contrast < 4.5)
+      })
+      assert.deepEqual(weak, [], theme)
+      await context.close()
+    }
+  },
+
   async 'reduced motion and data saving keep videos off until play is pressed'() {
     const saveData = page => page.addInitScript(() => Object.defineProperty(Object.getPrototypeOf(navigator.connection), 'saveData', { get: () => true }))
     for (const [options, prepare] of [[{ ...desktop, reducedMotion: 'reduce' }], [desktop, saveData]]) {
