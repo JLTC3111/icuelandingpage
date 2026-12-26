@@ -1,20 +1,32 @@
 /* Adapted from ICUE-mainsite-vn/news-app/src/components/motion-primitives/ImageComparison.jsx.
- * Landing-page additions: keyboard slider controls, image attributes and localized accessibility.
+ * Landing-page additions: keyboard slider controls, image attributes, localized accessibility,
+ * and a CSS variable (--compare, 0 to 100) instead of the motion library.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from 'motion/react'
+import Photo from './Photo.jsx'
 import './ImageComparison.css'
 
 const ImageComparisonContext = createContext(undefined)
 
-const DEFAULT_SPRING_OPTIONS = {
-  bounce: 0,
-  duration: 0,
+// A touch has to travel this far sideways before it moves the divider.
+const TOUCH_DRAG_THRESHOLD = 6
+
+// Kept outside React state: a pointer move only writes one CSS variable, and
+// the slider subscribes for its accessible value.
+function createPosition(initial) {
+  let current = initial
+  const listeners = new Set()
+  return {
+    get: () => current,
+    set(value) {
+      current = value
+      listeners.forEach((listener) => listener(value))
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+  }
 }
 
 function cn(...classes) {
@@ -26,20 +38,15 @@ export function ImageComparison({
   className,
   enableHover = false,
   hoverOnly = false,
-  springOptions,
 }) {
   const containerRef = useRef(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isLocked, setIsLocked] = useState(false)
-  const [useDirectMotion, setUseDirectMotion] = useState(false)
   const isLockedRef = useRef(false)
   const isDraggingRef = useRef(false)
   const isTouchPointerRef = useRef(false)
-  const motionValue = useMotionValue(50)
-  const springPosition = useSpring(motionValue, springOptions ?? DEFAULT_SPRING_OPTIONS)
-  const motionSliderPosition = (enableHover || hoverOnly || useDirectMotion)
-    ? motionValue
-    : springPosition
+  const touchStartRef = useRef(null)
+  const [position] = useState(() => createPosition(50))
   const boundsRef = useRef(null)
   const pointerFrameRef = useRef(0)
   const pendingPointerRef = useRef(null)
@@ -54,8 +61,9 @@ export function ImageComparison({
 
   const setPosition = useCallback((value) => {
     const percentage = Math.min(Math.max(value, 0), 100)
-    motionValue.jump(percentage)
-  }, [motionValue])
+    position.set(percentage)
+    containerRef.current?.style.setProperty('--compare', percentage)
+  }, [position])
 
   const flushPointer = useCallback(() => {
     pointerFrameRef.current = 0
@@ -99,7 +107,6 @@ export function ImageComparison({
     flushPointer()
     isDraggingRef.current = false
     setIsDragging(false)
-    setUseDirectMotion(false)
     pointerActiveRef.current = false
 
     if (event?.currentTarget?.releasePointerCapture && event.pointerId != null) {
@@ -124,6 +131,14 @@ export function ImageComparison({
   }
 
   const handlePointerMove = (event) => {
+    if (isTouchPointerRef.current && !dragMovedRef.current) {
+      // The first move arrives before the browser decides whether the gesture
+      // scrolls the page, so only a clearly sideways one may take the divider.
+      const dx = Math.abs(event.clientX - touchStartRef.current.x)
+      const dy = Math.abs(event.clientY - touchStartRef.current.y)
+      if (dx < TOUCH_DRAG_THRESHOLD || dx <= dy) return
+    }
+
     if (isLockedRef.current && !hoverOnly && !isTouchPointerRef.current) return
 
     if (hoverOnly) {
@@ -150,7 +165,6 @@ export function ImageComparison({
     setLocked(true)
     isDraggingRef.current = false
     setIsDragging(false)
-    setUseDirectMotion(false)
     pointerActiveRef.current = false
     dragMovedRef.current = false
   }, [flushPointer, setLocked])
@@ -171,18 +185,26 @@ export function ImageComparison({
     pointerActiveRef.current = true
     isDraggingRef.current = true
     setIsDragging(true)
-    setUseDirectMotion(true)
     dragMovedRef.current = false
 
-    if (hoverOnly && !enableHover) {
+    if (isTouchPointerRef.current) {
+      // Wait: this may be the start of a scroll. A sideways drag or a tap moves it.
+      touchStartRef.current = { x: event.clientX, y: event.clientY }
+      pendingPointerRef.current = null
+      event.currentTarget.setPointerCapture?.(event.pointerId)
+    } else if (hoverOnly && !enableHover) {
       updatePosition(event, true)
-    } else if (!enableHover || event.pointerType === 'touch') {
+    } else if (!enableHover) {
       event.currentTarget.setPointerCapture?.(event.pointerId)
       updatePosition(event, true)
     }
   }
 
   const handlePointerUp = (event) => {
+    if (isTouchPointerRef.current && !dragMovedRef.current && event.type === 'pointerup') {
+      updatePosition(event, true)
+    }
+
     if (hoverOnly) {
       if (dragMovedRef.current) suppressClickRef.current = true
       finishPointer(event)
@@ -214,7 +236,6 @@ export function ImageComparison({
       pointerActiveRef.current = false
       isDraggingRef.current = false
       setIsDragging(false)
-      setUseDirectMotion(false)
       dragMovedRef.current = false
       return
     }
@@ -241,8 +262,8 @@ export function ImageComparison({
   }
 
   const context = useMemo(() => ({
-    position: motionValue, setPosition, motionSliderPosition, isLocked, lockInteraction,
-  }), [motionValue, setPosition, motionSliderPosition, isLocked, lockInteraction])
+    position, setPosition, isLocked, lockInteraction,
+  }), [position, setPosition, isLocked, lockInteraction])
 
   return (
     <ImageComparisonContext.Provider
@@ -276,26 +297,13 @@ export function ImageComparisonImage({ className, alt, src, position, ...imagePr
   const ctx = useContext(ImageComparisonContext)
   if (!ctx) throw new Error('ImageComparisonImage must be used within ImageComparison')
 
-  const { motionSliderPosition } = ctx
-  const leftClipPath = useTransform(
-    motionSliderPosition,
-    (value) => `inset(0 0 0 ${value}%)`,
-  )
-  const rightClipPath = useTransform(
-    motionSliderPosition,
-    (value) => `inset(0 ${100 - value}% 0 0)`,
-  )
-
   return (
-    <motion.img
+    <Photo
       {...imageProps}
       src={src}
       alt={alt}
-      className={cn('image-comparison__image', className)}
+      className={cn('image-comparison__image', `image-comparison__image--${position}`, className)}
       draggable={false}
-      style={{
-        clipPath: position === 'left' ? rightClipPath : leftClipPath,
-      }}
     />
   )
 }
@@ -304,12 +312,11 @@ export function ImageComparisonSlider({ className, children, label, valueText, d
   const ctx = useContext(ImageComparisonContext)
   if (!ctx) throw new Error('ImageComparisonSlider must be used within ImageComparison')
 
-  const { motionSliderPosition, position, setPosition, lockInteraction } = ctx
-  // Only the accessible control needs React state. Images and labels continue
-  // to follow MotionValues without rerendering for every pointer coordinate.
+  const { position, setPosition, lockInteraction } = ctx
+  // Only the accessible control needs React state. Images and labels follow
+  // the CSS variable without rerendering for every pointer coordinate.
   const [sliderPosition, setSliderPosition] = useState(() => Math.round(position.get()))
-  useEffect(() => position.on('change', value => setSliderPosition(Math.round(value))), [position])
-  const left = useTransform(motionSliderPosition, (value) => `${value}%`)
+  useEffect(() => position.subscribe(value => setSliderPosition(Math.round(value))), [position])
 
   const handleKeyDown = (event) => {
     const current = position.get()
@@ -332,9 +339,8 @@ export function ImageComparisonSlider({ className, children, label, valueText, d
   }
 
   return (
-    <motion.div
+    <div
       className={cn('image-comparison__slider', className)}
-      style={{ left, x: '-50%' }}
       role="slider"
       tabIndex={0}
       aria-label={label}
@@ -347,16 +353,12 @@ export function ImageComparisonSlider({ className, children, label, valueText, d
       onKeyDown={handleKeyDown}
     >
       {children ?? <span className="image-comparison__handle" />}
-    </motion.div>
+    </div>
   )
 }
 
 export function ImageComparisonLabel({ children, className, position }) {
   const ctx = useContext(ImageComparisonContext)
   if (!ctx) throw new Error('ImageComparisonLabel must be used within ImageComparison')
-  const opacity = useTransform(ctx.motionSliderPosition, (value) => {
-    const available = position === 'left' ? value - 8 : 92 - value
-    return Math.min(Math.max(available / 12, 0), 1)
-  })
-  return <motion.span className={className} style={{ opacity }} aria-hidden="true">{children}</motion.span>
+  return <span className={cn(`image-comparison__label--${position}`, className)} aria-hidden="true">{children}</span>
 }

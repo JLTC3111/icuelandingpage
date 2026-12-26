@@ -4,6 +4,7 @@
 import { useRef, useEffect, useMemo, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { gsap } from 'gsap'
+import { avifOf } from '../lib/photos.js'
 
 import './AccordionGallery.css'
 
@@ -83,6 +84,7 @@ const SCROLL_HYSTERESIS = 24
 
 function getPreviewSources(item) {
   return {
+    avif: avifOf(item.image),
     webp: item.image,
     jpeg: item.fallback || item.image,
   }
@@ -92,15 +94,6 @@ function getFullSources(item) {
   const jpeg = item.fullImage || item.fallback || item.image
   const webp = item.fullImageWebp || (item.fullImage ? null : item.image)
   return { webp, jpeg }
-}
-
-/** The URL the browser will actually request for a panel. */
-function getPreviewHref(item) {
-  const { webp, jpeg } = getPreviewSources(item)
-  // The app already targets ES2020-era browsers, all of which decode WebP.
-  // Avoid canvas-based format detection: privacy browsers treat toDataURL()
-  // as fingerprinting even for a one-pixel capability probe.
-  return webp || jpeg
 }
 
 /**
@@ -131,9 +124,17 @@ function getPrefetchBudget() {
  * Pull one photograph into the HTTP cache and decode it, off the critical path.
  * Always resolves: a photo that 404s must not stall the rest of the queue.
  */
-function warmImage(src) {
+function warmImage({ avif, webp, jpeg }) {
   return new Promise((resolve) => {
+    // The same <picture> as the page shows, so the browser picks the same file.
+    // Canvas-based format detection would look like fingerprinting to privacy
+    // browsers, even for a one-pixel capability probe.
+    const picture = document.createElement('picture')
+    for (const [srcset, type] of [[avif, 'image/avif'], [webp, 'image/webp']]) {
+      if (srcset) picture.append(Object.assign(document.createElement('source'), { srcset, type }))
+    }
     const img = new Image()
+    picture.append(img)
     img.decoding = 'async'
     if ('fetchPriority' in img) img.fetchPriority = 'low'
     img.onload = () => {
@@ -141,7 +142,7 @@ function warmImage(src) {
       else resolve()
     }
     img.onerror = () => resolve()
-    img.src = src
+    img.src = jpeg
   })
 }
 
@@ -479,7 +480,7 @@ const AccordionGallery = ({
         if (cancelled) return
         const item = visibleItems[index]
         if (!item) continue
-        await warmImage(getPreviewHref(item))
+        await warmImage(getPreviewSources(item))
         if (cancelled) return
         // Only now render it: the file is in cache and decoded, so the <img>
         // paints on the same frame it mounts.
@@ -780,8 +781,7 @@ const AccordionGallery = ({
         if (cancelled) return
         const neighbour = items[(lightboxIndex + delta + total) % total]
         if (!neighbour) continue
-        const { webp, jpeg } = getFullSources(neighbour)
-        await warmImage(webp || jpeg)
+        await warmImage(getFullSources(neighbour))
       }
     })
     return () => {
@@ -890,14 +890,11 @@ const AccordionGallery = ({
                 style={item.blur ? { backgroundImage: `url("${item.blur}")` } : undefined}
               >
                 {loadImage ? (
-                  preview.webp && preview.webp !== preview.jpeg ? (
-                    <picture>
-                      <source srcSet={preview.webp} type="image/webp" />
-                      <img src={preview.jpeg} {...imgProps} />
-                    </picture>
-                  ) : (
+                  <picture>
+                    {preview.avif && <source srcSet={preview.avif} type="image/avif" />}
+                    {preview.webp !== preview.jpeg && <source srcSet={preview.webp} type="image/webp" />}
                     <img src={preview.jpeg} {...imgProps} />
-                  )
+                  </picture>
                 ) : null}
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />

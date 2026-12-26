@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { getLocaleData, loadLocaleData } from './localeData.js'
+import { loadLocaleFonts } from './localeFonts.js'
 import { MAIN_SITE_ORIGIN, normalizeTheme, withNavigationPreferences } from '../lib/navigationPreferences.js'
 
 export const LANGUAGES = [
@@ -21,6 +22,10 @@ export function normalizeLocale(value) {
 
 function readStorage(key) {
   try { return window.localStorage.getItem(key) } catch { return null }
+}
+
+function saveTheme(theme) {
+  try { window.localStorage.setItem(THEME_KEY, theme) } catch { /* Storage is optional. */ }
 }
 
 export function detectLocale() {
@@ -54,7 +59,7 @@ export function LocaleProvider({ children, initialLocale, initialTheme, initialD
     const request = ++requestRef.current
     setPendingLocale(next)
     setLoadFailed(null)
-    return loadLocaleData(next).then(nextData => {
+    return Promise.all([loadLocaleData(next), loadLocaleFonts(next)]).then(([nextData]) => {
       if (request !== requestRef.current) return false
       updateSelection({ locale: next, data: nextData })
       setPendingLocale(null)
@@ -87,7 +92,9 @@ export function LocaleProvider({ children, initialLocale, initialTheme, initialD
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171b18' : '#f7f7f2')
-    try { window.localStorage.setItem(THEME_KEY, theme) } catch { /* Storage is optional. */ }
+    // Saving a theme nobody chose would stop the page following the system setting.
+    const chosen = readStorage(THEME_KEY) || normalizeTheme(new URLSearchParams(window.location.search).get('theme'))
+    if (chosen) saveTheme(theme)
   }, [theme])
 
   useEffect(() => {
@@ -110,6 +117,7 @@ export function LocaleProvider({ children, initialLocale, initialTheme, initialD
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     updateTheme(next)
+    saveTheme(next)
     const url = new URL(window.location.href)
     if (url.searchParams.has('theme')) {
       url.searchParams.set('theme', next)

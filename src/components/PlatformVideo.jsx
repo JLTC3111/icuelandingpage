@@ -2,11 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import './PlatformVideo.css'
 
-export default function PlatformVideo({ src, poster, label, labels }) {
+// AV1 needs far fewer bytes for the same picture. Devices that cannot play it
+// (mostly older iPhones and Macs) get the H.264 copy.
+const AV1 = 'video/mp4; codecs="av01.0.04M.08"'
+const av1Of = (src) => src.replace(/\.preview\.mp4$/, '.av1.preview.mp4')
+const prefersNoAutoplay = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData)
+
+export default function PlatformVideo({ src, label, labels }) {
   const videoRef = useRef(null)
   const inViewRef = useRef(false)
   const userPausedRef = useRef(false)
-  const [prepared, setPrepared] = useState(false)
+  const [source, setSource] = useState(null)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -17,13 +23,18 @@ export default function PlatformVideo({ src, poster, label, labels }) {
     video.play()?.catch(() => setPlaying(false))
   }
 
+  const prepareSource = () => setSource((current) => current || (videoRef.current.canPlayType(AV1) ? av1Of(src) : src))
+
   useEffect(() => {
     const video = videoRef.current
-    // Source discovery, rather than just playback, is deferred. A poster on a
-    // below-page <video> would also bypass the card image's lazy loading.
+    // With reduced motion or data saving on, the photo behind the video stays
+    // and nothing downloads until somebody presses play.
+    if (prefersNoAutoplay()) userPausedRef.current = true
+    // Source discovery, rather than just playback, is deferred. The card's own
+    // photo shows through until the first frame, so the video needs no poster.
     const prepare = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
-      setPrepared(true)
+      if (!userPausedRef.current) prepareSource()
       prepare.disconnect()
     }, { rootMargin: '300px 0px' })
     prepare.observe(video)
@@ -45,11 +56,15 @@ export default function PlatformVideo({ src, poster, label, labels }) {
     }
   }, [])
 
+  // Play was pressed, or the AV1 copy failed, while the card was already in view.
+  // Preloading may stop after the metadata, so do not wait for the video to be ready.
+  useEffect(() => { if (source) resume() }, [source])
+
   const toggle = () => {
     const video = videoRef.current
     if (video.paused) {
       userPausedRef.current = false
-      setPrepared(true)
+      prepareSource()
       resume()
     } else {
       userPausedRef.current = true
@@ -60,10 +75,14 @@ export default function PlatformVideo({ src, poster, label, labels }) {
   const Icon = playing ? Pause : Play
 
   return <>
-    <video ref={videoRef} className={`platform-preview-video${failed ? ' has-error' : ''}`} src={prepared ? src : undefined} poster={prepared ? poster : undefined} muted loop playsInline preload={prepared ? 'metadata' : 'none'} aria-label={labels.previewLabel.replace('{platform}', label)} onCanPlay={resume} onPlay={() => {
+    <video ref={videoRef} className={`platform-preview-video${failed ? ' has-error' : ''}`} src={source || undefined} muted loop playsInline preload={source ? 'metadata' : 'none'} aria-label={labels.previewLabel.replace('{platform}', label)} onCanPlay={resume} onPlay={() => {
       if (!inViewRef.current || document.hidden || userPausedRef.current) videoRef.current.pause()
       else setPlaying(true)
-    }} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false) }} />
+    }} onPause={() => setPlaying(false)} onError={() => {
+      setPlaying(false)
+      if (source === src) setFailed(true)
+      else setSource(src)
+    }} />
     <button type="button" className="platform-video-control" onClick={toggle} aria-label={action} title={action} disabled={failed}>
       <Icon size={18} fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
     </button>

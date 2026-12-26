@@ -47,9 +47,23 @@ export default function NavigationRail() {
   }
 
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) setCurrentSection(entry.target.id) }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 })
-    document.querySelectorAll('section[id], footer[id]').forEach(section => observer.observe(section))
-    return () => observer.disconnect()
+    const sections = [...document.querySelectorAll('section[id], footer[id]')]
+    const footer = sections[sections.length - 1]
+    const inBand = new Set()
+    let footerShown = false
+    const update = () => {
+      const current = footerShown ? footer : sections.filter(section => inBand.has(section)).pop()
+      if (current) setCurrentSection(current.id)
+    }
+    const band = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) isIntersecting ? inBand.add(target) : inBand.delete(target)
+      update()
+    }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 })
+    // The page ends before the short footer can reach that band.
+    const end = new IntersectionObserver(([entry]) => { footerShown = entry.isIntersecting; update() }, { threshold: .95 })
+    sections.forEach(section => band.observe(section))
+    if (footer) end.observe(footer)
+    return () => { band.disconnect(); end.disconnect() }
   }, [])
   useEffect(() => {
     const visibility = new Map()

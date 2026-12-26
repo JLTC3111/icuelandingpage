@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { LocaleProvider, useLocale } from './i18n/LocaleProvider.jsx'
 import HeroImageComparison from './components/HeroImageComparison.jsx'
+import Photo from './components/Photo.jsx'
 import PlatformVideo from './components/PlatformVideo.jsx'
 import InstitutionLeadership, { LeadershipProfileNote, presentPerson } from './components/InstitutionLeadership.jsx'
 
@@ -22,7 +23,7 @@ import './components/Stepper.css'
 
 const loadValueGallery = () => import('./components/ValueGallery.jsx')
 const valueIcons = [FlaskConical, Users, Network, Leaf]
-const platformMedia = ['/media/park-city-1080.webp', '/media/office.webp', '/media/service-2-840.webp']
+const platformMedia = ['/media/platform-website.webp', '/media/platform-hr.webp', '/media/platform-contract.webp']
 const format = (text, key, value) => text.replace(`{${key}}`, value)
 const personRole = (person, copy) => person.id === 'nguyen-hong-hanh' ? copy.people.directorRole : [person.honorific, person.title].filter(Boolean).join(' · ')
 
@@ -54,13 +55,20 @@ function ArchitecturalLines() {
 function Services() {
   const { copy, content, site } = useLocale()
   const [active, setActive] = useState(0)
+  // A closed panel still counts as near the viewport, so lazy loading alone
+  // would download its photo. Mount each photo the first time its panel opens.
+  const [opened, setOpened] = useState([0])
+  const toggle = (i) => {
+    setActive(active === i ? -1 : i)
+    if (!opened.includes(i)) setOpened([...opened, i])
+  }
   return <section id="services" className="services section-shell">
     <div className="section-heading"><div><Eyebrow number="02">{copy.services.eyebrow}</Eyebrow><h2><Lines lines={copy.services.title} /></h2></div><p className="section-lead">{copy.services.lead}</p></div>
     <div className="service-list">{content.services.map((service, i) => {
       const open = active === i
       return <article className={`service${open ? ' is-open' : ''}`} key={service.code}>
-        <h3><button className="service-trigger" aria-expanded={open} aria-controls={`service-panel-${i}`} onClick={() => setActive(open ? -1 : i)}><span className="row-number">{service.num}</span><span className="service-name">{copy.services.labels[i]}</span><span className="service-subtitle">{copy.services.subtitles[i]}</span><span className="accordion-toggle"><Plus size={23} strokeWidth={1.2} /></span></button></h3>
-        <div id={`service-panel-${i}`} className="accordion-panel" aria-hidden={!open} inert={!open}><div className="accordion-panel-inner"><div className="service-body"><div className="service-description"><h4>{service.title}</h4><p>{service.desc}</p></div><ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul><img src={service.img} alt={service.title} loading="lazy" width="420" height="280" /></div></div></div>
+        <h3><button className="service-trigger" aria-expanded={open} aria-controls={`service-panel-${i}`} onClick={() => toggle(i)}><span className="row-number">{service.num}</span><span className="service-name">{copy.services.labels[i]}</span><span className="service-subtitle">{copy.services.subtitles[i]}</span><span className="accordion-toggle"><Plus size={23} strokeWidth={1.2} /></span></button></h3>
+        <div id={`service-panel-${i}`} className="accordion-panel" aria-hidden={!open} inert={!open}><div className="accordion-panel-inner"><div className="service-body"><div className="service-description"><h4>{service.title}</h4><p>{service.desc}</p></div><ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul>{opened.includes(i) && <Photo src={service.img} alt={service.title} loading="lazy" width="420" height="280" />}</div></div></div>
       </article>
     })}</div>
     <a className="text-link section-bottom-link" href={site('/our-work')}>{copy.services.link}<ArrowUpRight size={18} /></a>
@@ -76,7 +84,7 @@ function Projects() {
   return <section id="projects" className="projects section-shell">
     <div className="section-heading"><div><Eyebrow number="03">{copy.projects.eyebrow}</Eyebrow><h2><Lines lines={copy.projects.title} /></h2></div><a href={site('/past-projects')} className="text-link">{copy.projects.all}<ArrowUpRight size={20} /></a></div>
     <div className="project-showcase"><div className="project-media">
-      <a href={site(`/past-projects/${selected.id}`)} className={`project-image-link${selected.id === '5' ? ' project-board' : ''}`} aria-label={format(copy.projects.open, 'title', selected.title)}><img key={selected.id} src={selected.image} alt={selected.imageAlt} loading="lazy" width="900" height="750" /><span className="project-year">{selected.year}<ArrowUpRight size={17} /></span></a>
+      <a href={site(`/past-projects/${selected.id}`)} className={`project-image-link${selected.id === '5' ? ' project-board' : ''}`} aria-label={format(copy.projects.open, 'title', selected.title)}><Photo key={selected.id} src={selected.image} alt={selected.imageAlt} loading="lazy" width="900" height="750" /><span className="project-year">{selected.year}<ArrowUpRight size={17} /></span></a>
       <div className="project-media-caption" aria-live="polite"><span>{selected.location}</span><div className="project-controls"><button onClick={() => nextProject(-1)} aria-label={copy.projects.previous}><ChevronLeft size={19} /></button><span>0{active + 1}<i>/ 03</i></span><button onClick={() => nextProject(1)} aria-label={copy.projects.next}><ChevronRight size={19} /></button></div></div>
     </div><div className="project-options" aria-label={copy.projects.choose}>{content.projects.map((project, i) => <div className={`project-option${i === active ? ' is-active' : ''}`} key={project.id}>
       <h3><button onClick={() => setActive(i)} aria-expanded={i === active} aria-controls={`project-description-${project.id}`}><span className="row-number">0{i + 1}</span><span>{project.title}</span><ArrowUpRight size={23} strokeWidth={1.4} /></button></h3>
@@ -90,7 +98,7 @@ function People({ onSelect }) {
   const [group, setGroup] = useState('experts')
   const people = content.people.filter((person) => person.group === group).sort((a, b) => Number(a.id === 'tran-quoc-toan') - Number(b.id === 'tran-quoc-toan'))
   return <section id="people" className="people-section"><div className="people-intro"><ArchitecturalLines /><Eyebrow number="04" light>{copy.people.eyebrow}</Eyebrow><h2>{copy.people.title[0]}<br />{copy.people.title[1]}<br /><span>{copy.people.title[2]}</span></h2><p>{copy.people.lead}</p><InstitutionLeadership onSelect={onSelect} /><a className="text-link" href={site(group === 'experts' ? '/people/experts' : '/people/core-team')}>{copy.people.all}<ArrowUpRight size={19} /></a><span className="people-signature">{copy.people.signature}</span></div>
-    <div className="people-directory"><div className="people-directory-head"><h3>{copy.people.directory}</h3><div className="people-filters" aria-label={copy.people.groupsLabel}><button aria-pressed={group === 'experts'} onClick={() => setGroup('experts')}>{copy.people.experts}</button><button aria-pressed={group === 'core'} onClick={() => setGroup('core')}>{copy.people.staff}</button></div></div><div className="people-grid">{people.map((person) => <button className="person-card" key={person.id} onClick={() => onSelect(person.id)} aria-label={format(copy.ui.viewProfile, 'name', person.name)}><span className="person-photo"><img src={person.photo} alt={person.name} loading="lazy" width="400" height="440" /><span className="person-photo-cta"><ArrowUpRight size={22} /></span></span><span className="person-name">{person.name}</span><span className="person-role">{personRole(person, copy)}</span></button>)}</div><p className="directory-hint"><span />{copy.people.hint}</p></div>
+    <div className="people-directory"><div className="people-directory-head"><h3>{copy.people.directory}</h3><div className="people-filters" aria-label={copy.people.groupsLabel}><button aria-pressed={group === 'experts'} onClick={() => setGroup('experts')}>{copy.people.experts}</button><button aria-pressed={group === 'core'} onClick={() => setGroup('core')}>{copy.people.staff}</button></div></div><div className="people-grid">{people.map((person) => <button className="person-card" key={person.id} onClick={() => onSelect(person.id)} aria-label={format(copy.ui.viewProfile, 'name', person.name)}><span className="person-photo"><Photo src={person.photo} alt={person.name} loading="lazy" width="400" height="440" /><span className="person-photo-cta"><ArrowUpRight size={22} /></span></span><span className="person-name">{person.name}</span><span className="person-role">{personRole(person, copy)}</span></button>)}</div><p className="directory-hint"><span />{copy.people.hint}</p></div>
   </section>
 }
 
@@ -127,7 +135,7 @@ function Platforms() {
   const videoLocale = locale === 'vi' ? 'vi' : 'en'
   const videoFiles = videoLocale === 'vi' ? ['icue-vn.preview.mp4', 'hr_vn.preview.mp4', 'contract_vi.preview.mp4'] : ['icue-en.preview.mp4', 'hr_en.preview.mp4', 'contract_en.preview.mp4']
   return <section id="platforms" className="platforms-section"><div className="section-heading"><div><Eyebrow number="07">{copy.platforms.eyebrow}</Eyebrow><h2><Lines lines={copy.platforms.title} /></h2></div><div className="platform-section-links"><p className="section-lead">{copy.platforms.lead}</p><a className="text-link" href={site('/newsroom')}>{copy.nav[4]}<ArrowUpRight size={18} /></a></div></div><div className="platform-grid">{apps.map((app, i) => <article className={`platform-card platform-card-${app.id}`} key={app.id}>
-    <img src={platformMedia[i]} alt="" loading="lazy" width="700" height="800" /><PlatformVideo key={videoLocale} src={`/videos/${videoLocale}/${videoFiles[i]}`} poster={platformMedia[i]} label={app.label} labels={copy.platforms} /><div className="platform-overlay" /><span className="platform-index">ICUE / 0{i + 1}<ArrowUpRight size={19} /></span><div className="platform-copy"><span className="platform-label">{app.label}</span><h3>{copy.platforms.brands[i]}</h3><p>{app.description}</p><span className="platform-button">{copy.platforms.open}<ArrowUpRight size={16} /></span></div><span className="platform-domain">{new URL(app.href).hostname}</span><a className="platform-card-link" href={app.href} target="_blank" rel="noopener noreferrer" aria-label={`${app.label} · ${content.platforms.newTab}`} />
+    <Photo src={platformMedia[i]} alt="" loading="lazy" width="700" height="800" /><PlatformVideo key={videoLocale} src={`/videos/${videoLocale}/${videoFiles[i]}`} label={app.label} labels={copy.platforms} /><div className="platform-overlay" /><span className="platform-index">ICUE / 0{i + 1}<ArrowUpRight size={19} /></span><div className="platform-copy"><span className="platform-label">{app.label}</span><h3>{copy.platforms.brands[i]}</h3><p>{app.description}</p><span className="platform-button">{copy.platforms.open}<ArrowUpRight size={16} /></span></div><span className="platform-domain">{new URL(app.href).hostname}</span><a className="platform-card-link" href={app.href} target="_blank" rel="noopener noreferrer" aria-label={`${app.label} · ${content.platforms.newTab}`} />
   </article>)}</div></section>
 }
 
@@ -144,6 +152,18 @@ function LandingPage() {
     const id = window.location.hash.slice(1)
     if (id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }, [])
+  useEffect(() => {
+    // An open dialog hides the scrollbar. styles.css pads the page by this
+    // width meanwhile, so nothing behind the dialog moves sideways.
+    const root = document.documentElement
+    const observer = new ResizeObserver(() => {
+      const width = `${Math.max(window.innerWidth - root.clientWidth, 0)}px`
+      if (document.querySelector('dialog[open]') || root.style.getPropertyValue('--scrollbar-width') === width) return
+      root.style.setProperty('--scrollbar-width', width)
+    })
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
   const mark = '/media/original-logo-128.png'
 
   return <>
@@ -157,7 +177,7 @@ function LandingPage() {
       </main>
       <footer id="contact" className="footer-wrap"><div className="footer-contact-grid"><a href={`mailto:${contact.email}`} className="footer-email"><span>{copy.footer.contactLabel}</span><strong>{contact.email}<ArrowUpRight size={23} /></strong></a><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noreferrer"><span>{copy.footer.addressLabel}</span><p>{contact.address}</p></a><a href={`tel:${contact.tel}`}><span>{copy.footer.phoneLabel}</span><p>{contact.phone}</p></a></div><div className="site-footer"><a href="#home" className="footer-brand" aria-label={copy.ui.home}><img src={mark} alt="" width="29" height="29" />ICUE</a><span>© {new Date().getFullYear()} {copy.footer.rights}</span><nav aria-label={copy.ui.legalNav}><a href={site('/news-archive')}>{copy.links.archive}</a><a href={site('/legal/privacy')}>{copy.footer.privacy}</a><a href={site('/recruitment')}>{copy.footer.careers}<ArrowUpRight size={13} /></a><a href={site('/contact')}>{copy.footer.contactCta}<ArrowUpRight size={13} /></a></nav><a href="#home" className="back-to-top" aria-label={copy.ui.backTop}><ArrowUp size={18} /></a></div></footer>
     </div>
-    <dialog ref={personDialog} className="person-dialog" onClose={() => setPersonId(null)} onClick={(e) => { if (e.target === e.currentTarget) personDialog.current.close() }} aria-labelledby={person ? 'person-dialog-name' : undefined}>{person && <div className="person-dialog-content"><button className="dialog-close" aria-label={copy.ui.closeProfile} onClick={() => personDialog.current.close()} autoFocus><X size={24} strokeWidth={1.3} /></button><div className="person-dialog-image"><img src={person.photo} alt={person.name} width="400" height="500" /></div><div className="person-dialog-copy"><Eyebrow>{copy.people.eyebrow}</Eyebrow><span className="person-honorific">{person.honorific}</span><h2 id="person-dialog-name">{person.name}</h2><p className="person-dialog-role">{person.title}</p><p className="person-bio">{person.bio}</p><LeadershipProfileNote personId={person.id} /><div className="person-tags">{person.highlights.map((h) => <span key={h}>{h}</span>)}</div><a className="text-link" href={site(person.group === 'experts' ? '/people/experts' : '/people/core-team')}>{copy.people.all}<ArrowUpRight size={17} /></a></div></div>}</dialog>
+    <dialog ref={personDialog} className="person-dialog" onClose={() => setPersonId(null)} onClick={(e) => { if (e.target === e.currentTarget) personDialog.current.close() }} aria-labelledby={person ? 'person-dialog-name' : undefined}>{person && <div className="person-dialog-content"><button className="dialog-close" aria-label={copy.ui.closeProfile} onClick={() => personDialog.current.close()} autoFocus><X size={24} strokeWidth={1.3} /></button><div className="person-dialog-image"><Photo src={person.photo} alt={person.name} width="400" height="500" /></div><div className="person-dialog-copy"><Eyebrow>{copy.people.eyebrow}</Eyebrow><span className="person-honorific">{person.honorific}</span><h2 id="person-dialog-name">{person.name}</h2><p className="person-dialog-role">{person.title}</p><p className="person-bio">{person.bio}</p><LeadershipProfileNote personId={person.id} /><div className="person-tags">{person.highlights.map((h) => <span key={h}>{h}</span>)}</div><a className="text-link" href={site(person.group === 'experts' ? '/people/experts' : '/people/core-team')}>{copy.people.all}<ArrowUpRight size={17} /></a></div></div>}</dialog>
   </>
 }
 

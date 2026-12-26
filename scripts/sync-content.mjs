@@ -112,7 +112,9 @@ for (const rule of cjkFaces) {
   const filename = rule.match(/\/fonts\/([^"')]+)/)?.[1]
   if (filename) await cp(path.join(source, 'fonts', filename), path.join(root, 'public/fonts', filename))
 }
-await writeFile(path.join(root, 'src/cjk-fonts.css'), cjkFaces.join('\n\n') + '\n')
+for (const [locale, family] of [['ja', 'jp'], ['ko', 'kr']]) {
+  await writeFile(path.join(root, `src/cjk-${locale}.css`), cjkFaces.filter((rule) => rule.includes(`noto-sans-${family}`)).join('\n\n') + '\n')
+}
 await optimizeAssets()
 await import('./generate-locales.mjs')
 console.log(`Synced six locales, ${output.locales.vi.projects.length} projects, ${output.locales.vi.services.length} services, ${output.locales.vi.people.length} people and ${files.length} assets from ICUE-mainsite-vn.`)

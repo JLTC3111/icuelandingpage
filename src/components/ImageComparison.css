@@ -1,10 +1,14 @@
-.image-comparison{position:relative;overflow:hidden;user-select:none;touch-action:pan-y}
+.image-comparison{--compare:50;position:relative;overflow:hidden;user-select:none;touch-action:pan-y}
 .image-comparison--dragging{touch-action:none}
 .image-comparison--hover{cursor:ew-resize}
 .image-comparison--hover-only{cursor:crosshair}
 .image-comparison--locked{cursor:default}
 .image-comparison__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.image-comparison__slider{position:absolute;top:0;bottom:0;width:2px;cursor:ew-resize;background:var(--photo-caption);box-shadow:0 0 0 1px var(--shadow);z-index:2}
+.image-comparison__image--left{clip-path:inset(0 calc(100% - var(--compare)*1%) 0 0)}
+.image-comparison__image--right{clip-path:inset(0 0 0 calc(var(--compare)*1%))}
+.image-comparison__label--left{opacity:calc((var(--compare) - 8)/12)}
+.image-comparison__label--right{opacity:calc((92 - var(--compare))/12)}
+.image-comparison__slider{position:absolute;top:0;bottom:0;left:calc(var(--compare)*1%);transform:translateX(-50%);width:2px;cursor:ew-resize;background:var(--photo-caption);box-shadow:0 0 0 1px var(--shadow);z-index:2}
 .image-comparison__slider::after{content:'';position:absolute;inset:0 -21px}
 .image-comparison__handle{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);border:1px solid var(--control-border);border-radius:50%;background:var(--surface-raised);box-shadow:0 2px 12px var(--backdrop);color:var(--ink);pointer-events:none}
 .image-comparison__handle::before,.image-comparison__handle::after{content:'';position:absolute;top:50%;width:0;height:0;border-style:solid;transform:translateY(-50%)}

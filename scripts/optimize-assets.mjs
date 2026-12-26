@@ -19,7 +19,7 @@ async function staticText(directory) {
   return (await Promise.all(entries.map(async (entry) => {
     const filename = path.join(directory, entry.name)
     if (entry.isDirectory()) return staticText(filename)
-    return /\.(jsx|css)$/.test(entry.name) && entry.name !== 'cjk-fonts.css' ? readFile(filename, 'utf8') : ''
+    return /\.(jsx|css)$/.test(entry.name) && !entry.name.startsWith('cjk-') ? readFile(filename, 'utf8') : ''
   }))).join('\n')
 }
 
@@ -28,12 +28,17 @@ export async function optimizeAssets() {
   const data = JSON.parse(await readFile(dataFile, 'utf8'))
   const staticCopy = await staticText(path.join(root, 'src'))
   const languages = 'Tiếng Việt English Deutsch Français 한국어 日本語'
-  const corpora = Object.fromEntries(['ja', 'ko'].map((locale) => [locale, [
+  const pageText = (locale) => [
     ...strings(data.locales[locale]), ...strings(data.contact), ...strings(messages[locale]),
     ...strings(founderBiography[locale]), ...strings(founderContent[locale]), ...strings(leadershipContent[locale]),
     staticCopy, languages, '0123456789/%+−↗→←↑↓·©–—…',
-  ].join('\n')]))
-  const cssBase = (await readFile(path.join(root, 'src/cjk-fonts.css'), 'utf8')).split(generatedMarker)[0].trim()
+  ].join('\n')
+  const corpora = {
+    ja: pageText('ja'), ko: pageText('ko'),
+    latin: Object.keys(data.locales).map(pageText).join('\n'),
+  }
+  const cssBase = Object.fromEntries(await Promise.all(['ja', 'ko'].map(async (locale) =>
+    [locale, (await readFile(path.join(root, `src/cjk-${locale}.css`), 'utf8')).split(generatedMarker)[0].trim()])))
   const temporary = await mkdtemp(path.join(os.tmpdir(), 'icue-assets-'))
   try {
     const input = path.join(temporary, 'input.json')
