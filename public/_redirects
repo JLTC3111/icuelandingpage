@@ -1,3 +1,17 @@
+# The card videos are served from Cloudflare R2 (cloudflare/files in the Vietnamese main site repo).
+# "!" because copies are also in the build. Upload a file and list it in the Worker before adding it here.
+/videos/en/contract_en.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/contract_en.av1.preview.mp4  302!
+/videos/en/contract_en.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/contract_en.preview.mp4  302!
+/videos/en/hr_en.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/hr_en.av1.preview.mp4  302!
+/videos/en/hr_en.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/hr_en.preview.mp4  302!
+/videos/en/icue-en.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/icue-en.av1.preview.mp4  302!
+/videos/en/icue-en.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/en/icue-en.preview.mp4  302!
+/videos/vi/contract_vi.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/contract_vi.av1.preview.mp4  302!
+/videos/vi/contract_vi.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/contract_vi.preview.mp4  302!
+/videos/vi/hr_vn.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/hr_vn.av1.preview.mp4  302!
+/videos/vi/hr_vn.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/hr_vn.preview.mp4  302!
+/videos/vi/icue-vn.av1.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/icue-vn.av1.preview.mp4  302!
+/videos/vi/icue-vn.preview.mp4  https://icue-files.skycastle3-fc2.workers.dev/landing/videos/vi/icue-vn.preview.mp4  302!
 # The main site moved to https://vi.icue.vn
 /newsroom                https://vi.icue.vn/newsroom/                    301!
 /newsroom/*              https://vi.icue.vn/newsroom/:splat              301!

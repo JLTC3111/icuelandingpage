@@ -89,19 +89,41 @@ const checks = {
     await context.close()
   },
 
-  async 'the theme follows the system until somebody picks one'() {
-    const { context, page } = await open({ ...desktop, colorScheme: 'light' }, { query: '' })
-    const theme = () => page.locator('html').getAttribute('data-theme')
-    const reload = async () => { await page.reload(); await page.locator('#hero-title').waitFor() }
-    assert.equal(await theme(), 'light')
-    await page.emulateMedia({ colorScheme: 'dark' })
-    await reload()
-    assert.equal(await theme(), 'dark', 'A visit alone does not save a theme')
-    await page.locator('.header-controls .theme-toggle').click()
-    assert.equal(await theme(), 'light')
-    await reload()
-    assert.equal(await theme(), 'light', 'A picked theme is kept')
-    await context.close()
+  async 'the theme follows the local time until somebody picks one'() {
+    // One moment, two places: 17:59 in Hanoi and 11:59 in Berlin. A device set to dark makes no difference.
+    const oneMinuteToSix = { query: '', prepare: page => page.clock.install({ time: new Date('2026-12-28T10:59:00Z') }) }
+    const theme = page => page.locator('html').getAttribute('data-theme')
+    const saved = page => page.evaluate(() => localStorage.getItem('icue-landing-theme'))
+    const [{ context, page }, berlin] = await Promise.all(['Asia/Ho_Chi_Minh', 'Europe/Berlin']
+      .map(timezoneId => open({ ...desktop, timezoneId, colorScheme: 'dark' }, oneMinuteToSix)))
+    assert.equal(await theme(page), 'light')
+    for (const tab of [page, berlin.page]) await tab.clock.fastForward('02:00')
+    assert.equal(await theme(page), 'dark', 'An open page switches at 18:00')
+    assert.equal(await theme(berlin.page), 'light', 'It is noon in Berlin')
+    assert.equal(await saved(page), null, 'A visit alone does not save a theme')
+
+    // Whoever made a link with a theme in it picked that theme, not the visitor.
+    const visit = async query => { await berlin.page.goto(`${origin}${query}`); await berlin.page.locator('#hero-title').waitFor() }
+    await visit('?theme=dark')
+    assert.equal(await theme(berlin.page), 'dark')
+    await visit('')
+    assert.equal(await theme(berlin.page), 'light', 'A theme from a link does not switch automatic off')
+
+    const button = page.locator('.header-controls .theme-toggle')
+    const steps = []
+    for (let step = 0; step < 3; step++) {
+      await button.click()
+      steps.push([await theme(page), await saved(page)])
+    }
+    assert.deepEqual(steps, [['light', 'light'], ['dark', 'dark'], ['dark', null]], 'Light, dark, then automatic again')
+    await page.clock.fastForward('12:00:00')
+    assert.equal(await theme(page), 'light', 'Automatic again also means the next morning')
+
+    await button.click()
+    await page.reload()
+    await page.locator('#hero-title').waitFor()
+    assert.equal(await theme(page), 'dark', 'A picked theme is kept')
+    await Promise.all([context.close(), berlin.context.close()])
   },
 
   async 'a tab left open across a deploy reloads itself once'() {
@@ -150,6 +172,14 @@ const checks = {
     await page.waitForTimeout(500)
     const after = await measure()
     assert.deepEqual(after.filter((entry, index) => entry !== before[index]).slice(0, 8), [])
+    await context.close()
+  },
+
+  async 'portraits are in color without a hover'() {
+    const { context, page } = await open(phone)
+    await page.locator('#people').scrollIntoViewIfNeeded()
+    const filters = await page.locator('.person-photo img').evaluateAll(images => images.map(image => getComputedStyle(image).filter))
+    assert.deepEqual([...new Set(filters)], ['none'])
     await context.close()
   },
 

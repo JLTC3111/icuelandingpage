@@ -124,7 +124,7 @@ html[data-theme=dark] .project-image-link.project-map img{mix-blend-mode:luminos
 .people-intro .text-link{color:var(--inverse-ink)}
 .language-control select:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .people-filters button:hover{background:var(--control-hover);color:var(--ink)}
-.people-filters button[aria-pressed=true]{background:var(--control-active);color:var(--ink)}
+.people-filters button[aria-pressed=true]{background:var(--control-selected);color:var(--control-selected-ink)}
 .platform-card-contracts .platform-button{background:var(--platform-contracts-button);color:var(--platform-contracts-button-ink)}
 .platform-index,.platform-domain{opacity:1}
 .platform-card img{opacity:.7}

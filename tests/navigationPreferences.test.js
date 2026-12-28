@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
-import { withNavigationPreferences, normalizeTheme } from '../src/lib/navigationPreferences.js'
+import { withNavigationPreferences, normalizeTheme, themeByHour } from '../src/lib/navigationPreferences.js'
 import { leadershipSources } from '../src/data/leadershipContent.js'
 
 test('all six locales and both themes survive cross-origin navigation', () => {
@@ -48,6 +48,13 @@ test('all redirect destinations and saved main-site links use the new origin', a
       checked++
       continue
     }
+    // The card videos are the only files on Cloudflare R2.
+    if (/^\/videos\/(en|vi)\/[\w.-]+\.preview\.mp4$/.test(from)) {
+      assert.equal(target, `https://icue-files.skycastle3-fc2.workers.dev/landing${from}`, line)
+      assert.equal(status, '302!', line)
+      checked++
+      continue
+    }
     assert.equal(new URL(target).origin, 'https://vi.icue.vn', line)
     assert.equal(status, '301!', line)
     checked++
@@ -85,8 +92,19 @@ test('the pre-paint script prefers an explicit incoming theme over saved prefere
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1])
   for (const selected of ['light', 'dark']) {
     const root = { dataset: {}, style: {} }
-    runInNewContext(scripts[1], { URLSearchParams, location: { search: `?theme=${selected}` }, document: { documentElement: root }, localStorage: { getItem: () => selected === 'light' ? 'dark' : 'light' }, matchMedia: () => ({ matches: selected !== 'dark' }) })
+    runInNewContext(scripts[1], { URLSearchParams, location: { search: `?theme=${selected}` }, document: { documentElement: root }, localStorage: { getItem: () => selected === 'light' ? 'dark' : 'light' } })
     assert.equal(root.dataset.theme, selected)
     assert.equal(root.style.colorScheme, selected)
+  }
+})
+
+test('without a choice, the pre-paint script and the page agree on the theme at every hour', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1])
+  for (let hour = 0; hour < 24; hour++) {
+    const root = { dataset: {}, style: {} }
+    runInNewContext(scripts[1], { URLSearchParams, Date: class { getHours() { return hour } }, location: { search: '' }, document: { documentElement: root }, localStorage: { getItem: () => null } })
+    assert.equal(root.dataset.theme, hour >= 6 && hour < 18 ? 'light' : 'dark', `${hour}:00`)
+    assert.equal(themeByHour(new Date(2026, 0, 1, hour, 59)), root.dataset.theme, `${hour}:59`)
   }
 })

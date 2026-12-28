@@ -6,6 +6,12 @@ export function normalizeTheme(value) {
   return value === 'light' || value === 'dark' ? value : null
 }
 
+/** Light from 6:00 to 18:00 on the visitor's own clock. index.html repeats this before the first paint. */
+export function themeByHour(now = new Date()) {
+  const hour = now.getHours()
+  return hour >= 6 && hour < 18 ? 'light' : 'dark'
+}
+
 /** Decorate ICUE navigation without changing anchors, downloads or third-party links. */
 export function withNavigationPreferences(href, { locale, theme } = {}) {
   if (!href || href.startsWith('#') || !/^https?:\/\//i.test(href)) return href
