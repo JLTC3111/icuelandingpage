@@ -26,7 +26,6 @@ async function open(options, { query = '?lang=vi&theme=light', prepare } = {}) {
 }
 
 const scrollTo = (page, top) => page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), top)
-const divider = async page => Number(await page.locator('.image-comparison__slider').getAttribute('aria-valuenow'))
 
 async function readPage(page) {
   for (let top = 0; top < await page.evaluate(() => document.documentElement.scrollHeight); top += 450) {
@@ -35,15 +34,15 @@ async function readPage(page) {
   }
 }
 
-// Twelve steps of (dx, dy), starting left of the divider in the hero photo.
+// Twelve steps of (dx, dy) across the hero's landscape.
 async function swipe(context, page, dx, dy) {
-  const box = await page.locator('.hero-comparison').boundingBox()
+  const box = await page.locator('.hero-topography').boundingBox()
   const touch = await context.newCDPSession(page)
   const x = box.x + box.width * .22
   const y = box.y + box.height * .55
   const send = (type, ...touchPoints) => touch.send('Input.dispatchTouchEvent', { type, touchPoints })
   await send('touchStart', { x, y })
-  for (let step = 1; step <= 12 && (dx || dy); step++) {
+  for (let step = 1; step <= 12; step++) {
     await send('touchMove', { x: x + step * dx, y: y + step * dy })
     await page.waitForTimeout(16)
   }
@@ -52,23 +51,38 @@ async function swipe(context, page, dx, dy) {
 }
 
 const checks = {
-  async 'swiping past the hero scrolls the page and leaves the divider alone'() {
+  async 'swiping past the hero scrolls the page'() {
     for (const [dx, dy] of [[0, -25], [-6, -22]]) {
       const { context, page } = await open(phone)
       await swipe(context, page, dx, dy)
-      assert.equal(await divider(page), 50)
       assert(await page.evaluate(() => window.scrollY) > 100, 'The page scrolls')
       await context.close()
     }
   },
 
-  async 'a tap or a sideways drag still moves the divider'() {
-    for (const [dx, reached] of [[0, value => value < 30], [12, value => value > 55]]) {
-      const { context, page } = await open(phone)
-      await swipe(context, page, dx, 0)
-      assert(reached(await divider(page)), `Divider at ${await divider(page)} after moving ${dx * 12}px`)
-      await context.close()
+  async 'the hero landscape draws only in view, and holds still for reduced motion'() {
+    const { context, page } = await open(desktop, { prepare: page => page.addInitScript(() => {
+      window.__draws = 0
+      const draw = WebGL2RenderingContext.prototype.drawArraysInstanced
+      WebGL2RenderingContext.prototype.drawArraysInstanced = function (...args) { window.__draws++; return draw.apply(this, args) }
+    }) })
+    const draws = () => page.evaluate(async () => { window.__draws = 0; await new Promise(done => setTimeout(done, 400)); return window.__draws })
+    for (const [top, moving] of [[0, true], [3000, false], [0, true]]) {
+      await scrollTo(page, top)
+      await page.waitForTimeout(250)
+      assert.equal(await draws() > 0, moving, `Scrolled to ${top}`)
     }
+
+    // The visitor changes the setting while the page is open, then points at the land.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForTimeout(1500)
+    assert.equal(await draws(), 0)
+    const hero = page.locator('.hero-topography')
+    const picture = await hero.screenshot()
+    await hero.hover({ position: { x: 330, y: 330 } })
+    await page.waitForTimeout(700)
+    assert(picture.equals(await hero.screenshot()), 'The pointer moves nothing')
+    await context.close()
   },
 
   async 'the rail counter follows the reader both ways and reaches the footer'() {

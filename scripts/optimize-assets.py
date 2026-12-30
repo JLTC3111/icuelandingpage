@@ -18,8 +18,6 @@ from fontTools.ttLib import TTFont
 # Page photos that are copied or were resized by hand, and the largest source
 # there is for each. Portraits and gallery photos are handled separately.
 PAGE_PHOTOS = {
-    "pp_8-960.webp": "pp_8-960.webp",
-    "pp_6b-960.webp": "pp_6b-960.webp",
     "project-1-1080.webp": "project-1.jpg",
     "park-city-1080.webp": "park-city.jpg",
     "service-1-840.webp": "service-1.webp",

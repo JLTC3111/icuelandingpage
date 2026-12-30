@@ -1,0 +1,3 @@
+/* The canvas is transparent, so this also shows while it loads or without WebGL 2. */
+.hero-topography{background:var(--surface-soft)}
+html[data-theme=dark] .hero-topography{background:var(--inverse-surface)}

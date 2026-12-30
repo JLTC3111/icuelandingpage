@@ -28,6 +28,9 @@ try {
         window.__strokes = 0
         const stroke = CanvasRenderingContext2D.prototype.stroke
         CanvasRenderingContext2D.prototype.stroke = function (...args) { window.__strokes++; return stroke.apply(this, args) }
+        window.__landscapes = 0
+        const draw = WebGL2RenderingContext.prototype.drawArraysInstanced
+        WebGL2RenderingContext.prototype.drawArraysInstanced = function (...args) { window.__landscapes++; return draw.apply(this, args) }
       })
       await page.goto(`${origin}?lang=${locale}&theme=${theme}`, { waitUntil: 'load' })
       await page.locator('#hero-title').waitFor()
@@ -45,13 +48,7 @@ try {
       assert.deepEqual(loadedLocales, [locale], 'Only the selected translation downloads initially')
       results.push({ locale, theme, initialBytes, resources })
 
-      const slider = page.locator('.image-comparison__slider')
-      await slider.focus()
-      await page.keyboard.press('End')
-      await page.waitForFunction(() => document.querySelector('.image-comparison__slider').getAttribute('aria-valuenow') === '100')
-      await page.keyboard.press('Home')
-      await page.keyboard.press('Shift+ArrowRight')
-      await page.waitForFunction(() => document.querySelector('.image-comparison__slider').getAttribute('aria-valuenow') === '10')
+      await page.waitForFunction(() => window.__landscapes > 0)
 
       if (locale === 'vi' && theme === 'light') {
         await page.mouse.move(0, 0)
@@ -128,13 +125,8 @@ try {
   const page = await mobile.newPage()
   await page.goto(`${origin}?lang=vi`, { waitUntil: 'load' })
   await page.locator('#hero-title').waitFor()
-  await page.locator('.hero-comparison').scrollIntoViewIfNeeded()
-  const rect = await page.locator('.hero-comparison').boundingBox()
-  const touch = await mobile.newCDPSession(page)
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: rect.x + rect.width * .2, y: rect.y + rect.height / 2 }] })
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: rect.x + rect.width * .8, y: rect.y + rect.height / 2 }] })
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await page.waitForFunction(() => Number(document.querySelector('.image-comparison__slider').getAttribute('aria-valuenow')) > 70)
+  await page.locator('.hero-topography').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(3000)
   assert.equal(await page.locator('video[src]').count(), 0)
   await page.screenshot({ path: path.join(artifacts, 'hero-mobile.png'), fullPage: false })
   await mobile.close()
